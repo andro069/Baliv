@@ -74,6 +74,7 @@ export interface Config {
     users: User;
     'contact-submissions': ContactSubmission;
     'form-configs': FormConfig;
+    'landing-pages': LandingPage;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -98,6 +99,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     'form-configs': FormConfigsSelect<false> | FormConfigsSelect<true>;
+    'landing-pages': LandingPagesSelect<false> | LandingPagesSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -890,6 +892,200 @@ export interface FormConfig {
   createdAt: string;
 }
 /**
+ * Seiten für Werbeanzeigen — ohne Navigation, mit einem Ziel. Die Seite mit der Adresse „offer" liegt unter /offer.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "landing-pages".
+ */
+export interface LandingPage {
+  id: number;
+  name: string;
+  /**
+   * z. B. „offer" → /offer
+   */
+  slug: string;
+  /**
+   * Ohne Haken zeigt die Adresse die 404-Seite.
+   */
+  aktiv?: boolean | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    suchmaschinenAusschliessen?: boolean | null;
+  };
+  hero?: {
+    headline?: string | null;
+    /**
+     * Passend zur Anzeige: ?utm_content=reel02 zeigt die hinterlegte Überschrift.
+     */
+    varianten?:
+      | {
+          utmContent: string;
+          headline?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    subline?: string | null;
+    fussnote?: string | null;
+    vertrauen?:
+      | {
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    fakten?:
+      | {
+          wert?: string | null;
+          label?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    bild?: (number | null) | Media;
+    video?: (number | null) | Media;
+    bildAlt?: string | null;
+  };
+  formular?: {
+    /**
+     * Bestimmt, welche Bestätigungsmail und welches Exposé-PDF versendet werden (siehe „Formular-Einstellungen").
+     */
+    form?: (number | null) | Form;
+    schritt1Frage?: string | null;
+    optionen?:
+      | {
+          wert: string;
+          label?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    auswahlPlatzhalter?: string | null;
+    schritt2Titel?: string | null;
+    labelAnrede?: string | null;
+    anredeOptionen?:
+      | {
+          wert: string;
+          label?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    labelVorname?: string | null;
+    labelNachname?: string | null;
+    labelEmail?: string | null;
+    labelTelefon?: string | null;
+    datenschutzText?: string | null;
+    datenschutzLinkWort?: string | null;
+    buttonLabel?: string | null;
+    buttonLaedt?: string | null;
+    fehlerText?: string | null;
+  };
+  preistreppe?: {
+    eyebrow?: string | null;
+    headline?: string | null;
+    stufen?:
+      | {
+          preis?: string | null;
+          phase?: string | null;
+          hinweis?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  typen?: {
+    headline?: string | null;
+    eintraege?:
+      | {
+          titel?: string | null;
+          flaeche?: string | null;
+          preis?: string | null;
+          text?: string | null;
+          bild?: (number | null) | Media;
+          grundriss?: (number | null) | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Ohne Bild oder Video wird der Abschnitt nicht angezeigt.
+   */
+  gebaeude?: {
+    eyebrow?: string | null;
+    headline?: string | null;
+    text?: string | null;
+    bild?: (number | null) | Media;
+    video?: (number | null) | Media;
+  };
+  /**
+   * Bilder der Wohnungen. Ohne Bilder wird der Abschnitt nicht angezeigt.
+   */
+  galerie?: {
+    headline?: string | null;
+    bilder?:
+      | {
+          bild: number | Media;
+          bildunterschrift?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  lage?: {
+    headline?: string | null;
+    text?: string | null;
+    karte?: (number | null) | Media;
+    ziele?:
+      | {
+          ort?: string | null;
+          zeit?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  sicherheit?: {
+    headline?: string | null;
+    punkte?:
+      | {
+          titel?: string | null;
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  ansprechpartner?: {
+    headline?: string | null;
+    personName?: string | null;
+    rolle?: string | null;
+    sprachen?: string | null;
+    zitat?: string | null;
+    foto?: (number | null) | Media;
+  };
+  faq?: {
+    headline?: string | null;
+    fragen?:
+      | {
+          frage?: string | null;
+          antwort?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  abschluss?: {
+    headline?: string | null;
+    text?: string | null;
+    stickyLabel?: string | null;
+    whatsappLabel?: string | null;
+    whatsappNachricht?: string | null;
+  };
+  /**
+   * Erscheint nach dem Absenden unter /<Adresse>/danke und zählt den Lead für den Pixel.
+   */
+  danke?: {
+    headline?: string | null;
+    text?: string | null;
+    downloadLabel?: string | null;
+    weiterText?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
@@ -1106,6 +1302,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'form-configs';
         value: number | FormConfig;
+      } | null)
+    | ({
+        relationTo: 'landing-pages';
+        value: number | LandingPage;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1509,6 +1709,202 @@ export interface FormConfigsSelect<T extends boolean = true> {
   autoresponderNachricht?: T;
   autoresponderAnhang?: T;
   autoresponderNurMitExpose?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "landing-pages_select".
+ */
+export interface LandingPagesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  aktiv?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        suchmaschinenAusschliessen?: T;
+      };
+  hero?:
+    | T
+    | {
+        headline?: T;
+        varianten?:
+          | T
+          | {
+              utmContent?: T;
+              headline?: T;
+              id?: T;
+            };
+        subline?: T;
+        fussnote?: T;
+        vertrauen?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        fakten?:
+          | T
+          | {
+              wert?: T;
+              label?: T;
+              id?: T;
+            };
+        bild?: T;
+        video?: T;
+        bildAlt?: T;
+      };
+  formular?:
+    | T
+    | {
+        form?: T;
+        schritt1Frage?: T;
+        optionen?:
+          | T
+          | {
+              wert?: T;
+              label?: T;
+              id?: T;
+            };
+        auswahlPlatzhalter?: T;
+        schritt2Titel?: T;
+        labelAnrede?: T;
+        anredeOptionen?:
+          | T
+          | {
+              wert?: T;
+              label?: T;
+              id?: T;
+            };
+        labelVorname?: T;
+        labelNachname?: T;
+        labelEmail?: T;
+        labelTelefon?: T;
+        datenschutzText?: T;
+        datenschutzLinkWort?: T;
+        buttonLabel?: T;
+        buttonLaedt?: T;
+        fehlerText?: T;
+      };
+  preistreppe?:
+    | T
+    | {
+        eyebrow?: T;
+        headline?: T;
+        stufen?:
+          | T
+          | {
+              preis?: T;
+              phase?: T;
+              hinweis?: T;
+              id?: T;
+            };
+      };
+  typen?:
+    | T
+    | {
+        headline?: T;
+        eintraege?:
+          | T
+          | {
+              titel?: T;
+              flaeche?: T;
+              preis?: T;
+              text?: T;
+              bild?: T;
+              grundriss?: T;
+              id?: T;
+            };
+      };
+  gebaeude?:
+    | T
+    | {
+        eyebrow?: T;
+        headline?: T;
+        text?: T;
+        bild?: T;
+        video?: T;
+      };
+  galerie?:
+    | T
+    | {
+        headline?: T;
+        bilder?:
+          | T
+          | {
+              bild?: T;
+              bildunterschrift?: T;
+              id?: T;
+            };
+      };
+  lage?:
+    | T
+    | {
+        headline?: T;
+        text?: T;
+        karte?: T;
+        ziele?:
+          | T
+          | {
+              ort?: T;
+              zeit?: T;
+              id?: T;
+            };
+      };
+  sicherheit?:
+    | T
+    | {
+        headline?: T;
+        punkte?:
+          | T
+          | {
+              titel?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  ansprechpartner?:
+    | T
+    | {
+        headline?: T;
+        personName?: T;
+        rolle?: T;
+        sprachen?: T;
+        zitat?: T;
+        foto?: T;
+      };
+  faq?:
+    | T
+    | {
+        headline?: T;
+        fragen?:
+          | T
+          | {
+              frage?: T;
+              antwort?: T;
+              id?: T;
+            };
+      };
+  abschluss?:
+    | T
+    | {
+        headline?: T;
+        text?: T;
+        stickyLabel?: T;
+        whatsappLabel?: T;
+        whatsappNachricht?: T;
+      };
+  danke?:
+    | T
+    | {
+        headline?: T;
+        text?: T;
+        downloadLabel?: T;
+        weiterText?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }

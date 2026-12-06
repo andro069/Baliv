@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url'
 import { Categories } from './collections/Categories'
 import { ContactSubmissions } from './collections/ContactSubmissions'
 import { FormConfigs } from './collections/FormConfigs'
+import { LandingPages } from './collections/LandingPages'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
@@ -90,7 +91,7 @@ export default buildConfig({
       connectionTimeoutMillis: 10000,
     },
   }),
-  collections: [Pages, Posts, Media, Categories, Users, ContactSubmissions, FormConfigs],
+  collections: [Pages, Posts, Media, Categories, Users, ContactSubmissions, FormConfigs, LandingPages],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [
     Website,
