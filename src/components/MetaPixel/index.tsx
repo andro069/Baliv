@@ -1,7 +1,8 @@
 'use client'
 
 import Script from 'next/script'
-import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
+import { useEffect, useRef } from 'react'
 
 import { useEinwilligung } from '@/components/Consent'
 
@@ -21,12 +22,22 @@ declare global {
  */
 export function MetaPixel() {
   const { erlaubt } = useEinwilligung()
+  const pfad = usePathname()
+  const letzterPfad = useRef<string | null>(null)
 
   useEffect(() => {
-    if (!erlaubt || typeof window === 'undefined' || !window.fbq) return
-    // Seitenaufruf auch bei Wechseln innerhalb der Seite melden.
-    window.fbq('track', 'PageView')
-  }, [erlaubt])
+    if (!erlaubt) return
+    // Den Aufruf, bei dem der Pixel geladen wird, meldet das Skript unten
+    // selbst. Hier werden nur spätere Seitenwechsel ohne Neuladen gemeldet,
+    // sonst käme jeder Seitenaufruf doppelt an.
+    if (letzterPfad.current === null) {
+      letzterPfad.current = pfad
+      return
+    }
+    if (letzterPfad.current === pfad) return
+    letzterPfad.current = pfad
+    window.fbq?.('track', 'PageView')
+  }, [erlaubt, pfad])
 
   if (!erlaubt) return null
 
@@ -55,7 +66,8 @@ export function metaEreignis(
   parameter: Record<string, unknown> = {},
   eventID?: string,
   eigenes = false,
-) {
-  if (typeof window === 'undefined' || !window.fbq) return
+): boolean {
+  if (typeof window === 'undefined' || !window.fbq) return false
   window.fbq(eigenes ? 'trackCustom' : 'track', name, parameter, eventID ? { eventID } : undefined)
+  return true
 }

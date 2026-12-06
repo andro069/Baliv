@@ -11,6 +11,7 @@ import { getWebsite, seitenLocale } from '@/i18n/server'
 import { SITE_URL } from '@/utilities/mergeOpenGraph'
 
 import { ladeLandingPage } from './laden'
+import { OfferEreignisse } from './OfferEreignisse'
 import { OfferFormular } from './OfferFormular'
 
 const SLUG = 'offer'
@@ -81,6 +82,7 @@ export default async function OfferPage({
 
   return (
     <main className="bg-[#F0EDE8] pb-20 md:pb-0" style={{ fontFamily: 'var(--font-raleway), sans-serif' }}>
+      <OfferEreignisse />
       {/* ── Hero: Bild bis ganz nach oben, Logo darüber ──────────────── */}
       <section className="relative overflow-hidden bg-[#151E39] px-6 pb-10 pt-5 sm:px-8 md:pb-20 md:pt-6">
         {(heroVideo || heroBild) && (
