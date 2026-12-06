@@ -195,7 +195,7 @@ export default async function OfferPage({
                 {grundriss && (
                   <div className="mt-5">
                     {/* Heller Grund, damit die Linien des Grundrisses lesbar bleiben. */}
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[#F0EDE8] p-3">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[#F0EDE8] p-3">
                       <Image
                         src={grundriss}
                         alt={`${ui.grundriss} ${typ.titel ?? ''}`}
@@ -238,7 +238,7 @@ export default async function OfferPage({
         <Abschnitt>
           <Überschrift>{t(seite.galerie?.headline, '')}</Überschrift>
           {/* Versetztes Raster über CSS-Spalten: Bilder behalten ihr Seitenverhältnis. */}
-          <div className="columns-2 gap-3 sm:gap-4 lg:columns-3 [&>figure]:mb-3 sm:[&>figure]:mb-4">
+          <div className="columns-1 gap-3 sm:columns-2 sm:gap-4 lg:columns-3 [&>figure]:mb-3 sm:[&>figure]:mb-4">
             {(seite.galerie?.bilder ?? []).map((b: any, i: number) => {
               const bild = typeof b.bild === 'object' ? b.bild : null
               if (!bild?.url) return null
