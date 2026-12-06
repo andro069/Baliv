@@ -6,6 +6,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { Navigation } from '@/components/Navigation'
 import { HeroSlider } from '@/components/HeroSlider'
+import { CookieEinstellungenLink } from '@/components/Consent'
 import { HeroVideo } from '@/components/HeroVideo'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { PricingTimeline } from '@/components/PricingTimeline'
@@ -529,6 +530,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </p>
           </div>
           <div className="flex gap-6">
+            <CookieEinstellungenLink className="text-white/30 hover:text-white/60 text-xs tracking-wide transition-colors" />
             {footerLegalLinks.map((item) => (
               <Link
                 key={item.href}

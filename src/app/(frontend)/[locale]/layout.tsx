@@ -3,6 +3,8 @@ import { Playfair_Display, Raleway } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import React from 'react'
 
+import { CookieHinweis, EinwilligungProvider } from '@/components/Consent'
+import { MetaPixel } from '@/components/MetaPixel'
 import { RahmenProvider } from '@/components/SeitenRahmen'
 import { defaultLocale, htmlLang, isLocale, locales } from '@/i18n/config'
 import { getRahmen, getWebsite, ogFuer } from '@/i18n/server'
@@ -64,7 +66,13 @@ export default async function RootLayout({
       </head>
       <body>
         <Providers>
-          <RahmenProvider value={rahmen}>{children}</RahmenProvider>
+          <RahmenProvider value={rahmen}>
+            <EinwilligungProvider>
+              {children}
+              <CookieHinweis />
+              <MetaPixel />
+            </EinwilligungProvider>
+          </RahmenProvider>
         </Providers>
       </body>
     </html>

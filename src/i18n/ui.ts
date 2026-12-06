@@ -28,6 +28,13 @@ export const uiStandard = {
   grundriss: 'Grundriss',
   sliderBild: 'Bild {n}',
   bitteWaehlen: 'Bitte wählen …',
+  cookieTitel: 'Dürfen wir messen, wie diese Seite genutzt wird?',
+  cookieText:
+    'Wir setzen Messtechnik von Meta (Meta-Pixel) ein, um den Erfolg unserer Anzeigen zu sehen. Das geschieht nur mit Ihrer Einwilligung. Sie können Ihre Entscheidung jederzeit im Datenschutzhinweis ändern. Ohne Einwilligung funktioniert die Website unverändert.',
+  cookieAlle: 'Einverstanden',
+  cookieNoetig: 'Nur notwendige',
+  cookieDatenschutz: 'Datenschutz',
+  cookieEinstellungen: 'Cookie-Einstellungen',
   notFoundEyebrow: 'Fehler 404',
   notFoundHeadline: 'Diese Seite gibt es nicht.',
   notFoundText:

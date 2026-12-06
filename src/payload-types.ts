@@ -1827,6 +1827,12 @@ export interface Website {
     sieSindHier?: string | null;
     grundriss?: string | null;
     sliderBild?: string | null;
+    cookieTitel?: string | null;
+    cookieText?: string | null;
+    cookieAlle?: string | null;
+    cookieNoetig?: string | null;
+    cookieDatenschutz?: string | null;
+    cookieEinstellungen?: string | null;
     bitteWaehlen?: string | null;
     notFoundEyebrow?: string | null;
     notFoundHeadline?: string | null;
@@ -2878,6 +2884,12 @@ export interface WebsiteSelect<T extends boolean = true> {
         sieSindHier?: T;
         grundriss?: T;
         sliderBild?: T;
+        cookieTitel?: T;
+        cookieText?: T;
+        cookieAlle?: T;
+        cookieNoetig?: T;
+        cookieDatenschutz?: T;
+        cookieEinstellungen?: T;
         bitteWaehlen?: T;
         notFoundEyebrow?: T;
         notFoundHeadline?: T;

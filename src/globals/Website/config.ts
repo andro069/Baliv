@@ -101,6 +101,22 @@ export const Website: GlobalConfig = {
           },
           {
             type: 'collapsible',
+            label: 'Cookie-Hinweis',
+            admin: {
+              description:
+                'Der Hinweis erscheint beim ersten Besuch. Erst nach „Einverstanden" lädt die Messtechnik von Meta.',
+            },
+            fields: [
+              t('cookieTitel', 'Überschrift'),
+              t('cookieText', 'Text', 'textarea'),
+              t('cookieAlle', 'Button — zustimmen'),
+              t('cookieNoetig', 'Button — ablehnen'),
+              t('cookieDatenschutz', 'Link-Text zum Datenschutz'),
+              t('cookieEinstellungen', 'Link im Footer zum Widerruf'),
+            ],
+          },
+          {
+            type: 'collapsible',
             label: 'Formular',
             fields: [t('bitteWaehlen', 'Aufklappliste — erste Zeile')],
           },
