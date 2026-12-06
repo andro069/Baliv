@@ -26,7 +26,7 @@ export type FormularTexte = {
 }
 
 const feldKlasse =
-  'border border-white/20 bg-transparent px-4 py-3 text-white placeholder-white/40 focus:border-[#B69252] focus:outline-none'
+  'w-full min-w-0 border border-white/20 bg-transparent px-4 py-3 text-white placeholder-white/40 focus:border-[#B69252] focus:outline-none'
 
 /**
  * Kurzes Formular: Auswahl des Wohnungstyps als Aufklappliste, darunter Anrede,
@@ -118,7 +118,7 @@ export function OfferFormular({
   return (
     <form
       onSubmit={absenden}
-      className="rounded border border-white/15 bg-[#151E39]/85 p-5 backdrop-blur sm:p-6"
+      className="rounded-lg border border-white/15 bg-[#151E39]/85 p-4 backdrop-blur sm:p-6"
     >
       <label htmlFor="interesse" className="mb-2 block text-white" style={{ fontFamily: 'var(--font-playfair), serif' }}>
         {texte.schritt1Frage}
@@ -129,7 +129,7 @@ export function OfferFormular({
         required
         onChange={(e) => begonnenMelden(e.target.value)}
         defaultValue=""
-        className={`${feldKlasse} mb-5 w-full appearance-none bg-[#151E39] text-white`}
+        className={`${feldKlasse} mb-5 appearance-none bg-[#151E39] text-white`}
       >
         <option value="" disabled>
           {texte.auswahlPlatzhalter}
@@ -143,7 +143,7 @@ export function OfferFormular({
 
       <p className="mb-3 text-sm text-white/60">{texte.schritt2Titel}</p>
       <div className="flex flex-col gap-3">
-        <div className="grid grid-cols-[auto_1fr] gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[9rem_1fr]">
           <select
             name="anrede"
             required

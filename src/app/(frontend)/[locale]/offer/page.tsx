@@ -35,14 +35,14 @@ export async function generateMetadata({
 }
 
 const Abschnitt = ({ children, dunkel = false }: { children: React.ReactNode; dunkel?: boolean }) => (
-  <section className={`px-6 py-14 sm:px-8 md:py-20 ${dunkel ? 'bg-[#151E39]' : 'bg-[#F0EDE8]'}`}>
+  <section className={`px-6 py-10 sm:px-8 md:py-20 ${dunkel ? 'bg-[#151E39]' : 'bg-[#F0EDE8]'}`}>
     <div className="mx-auto max-w-5xl">{children}</div>
   </section>
 )
 
 const Überschrift = ({ children, dunkel = false }: { children: React.ReactNode; dunkel?: boolean }) => (
   <h2
-    className={`mb-8 text-3xl leading-tight md:text-4xl ${dunkel ? 'text-white' : 'text-[#151E39]'}`}
+    className={`mb-6 text-2xl leading-tight md:mb-8 md:text-4xl ${dunkel ? 'text-white' : 'text-[#151E39]'}`}
     style={{ fontFamily: 'var(--font-playfair), serif' }}
   >
     {children}
@@ -82,7 +82,7 @@ export default async function OfferPage({
   return (
     <main className="bg-[#F0EDE8] pb-20 md:pb-0" style={{ fontFamily: 'var(--font-raleway), sans-serif' }}>
       {/* ── Hero: Bild bis ganz nach oben, Logo darüber ──────────────── */}
-      <section className="relative bg-[#151E39] px-6 pb-14 pt-6 sm:px-8 md:pb-20">
+      <section className="relative overflow-hidden bg-[#151E39] px-6 pb-10 pt-5 sm:px-8 md:pb-20 md:pt-6">
         {(heroVideo || heroBild) && (
           <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
             {heroVideo ? (
@@ -96,12 +96,12 @@ export default async function OfferPage({
         <div className="relative mx-auto mb-8 max-w-5xl md:mb-12">
           <Image src="/logo-white.svg" alt="Baliv Residence" width={160} height={66} priority className="h-auto w-28 md:w-36" />
         </div>
-        <div className="relative mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center">
+        <div className="relative mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-center md:gap-10 [&>*]:min-w-0">
           <div>
-            <h1 className="mb-5 text-3xl leading-tight text-white md:text-5xl" style={{ fontFamily: 'var(--font-playfair), serif' }}>
+            <h1 className="mb-4 hyphens-auto break-words text-[1.75rem] leading-[1.15] text-white md:mb-5 md:text-[2.4rem] lg:text-5xl" style={{ fontFamily: 'var(--font-playfair), serif' }}>
               {headline}
             </h1>
-            <p className="mb-6 text-base leading-relaxed text-white/70">{t(hero.subline, '')}</p>
+            <p className="mb-5 text-sm leading-relaxed text-white/70 md:mb-6 md:text-base">{t(hero.subline, '')}</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {(hero.vertrauen ?? []).map((p: any, i: number) => (
                 <li key={i} className="text-sm text-white/60">
@@ -216,13 +216,13 @@ export default async function OfferPage({
       {/* ── Das Gebäude ──────────────────────────────────────────────── */}
       {(gebaeudeBild || gebaeudeVideo) && (
         <Abschnitt>
-          <div className="grid items-center gap-10 md:grid-cols-2">
+          <div className="grid items-center gap-8 md:grid-cols-2 md:gap-10 [&>*]:min-w-0">
             <div>
               <p className="mb-4 text-xs uppercase tracking-[0.3em] text-[#B69252]">{t(seite.gebaeude?.eyebrow, '')}</p>
               <Überschrift>{t(seite.gebaeude?.headline, '')}</Überschrift>
               <p className="leading-relaxed text-[#151E39]/70">{t(seite.gebaeude?.text, '')}</p>
             </div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg md:aspect-[3/4]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg md:aspect-[3/4]">
               {gebaeudeVideo ? (
                 <video className="h-full w-full object-cover" src={gebaeudeVideo} autoPlay muted loop playsInline />
               ) : (
@@ -238,7 +238,7 @@ export default async function OfferPage({
         <Abschnitt>
           <Überschrift>{t(seite.galerie?.headline, '')}</Überschrift>
           {/* Versetztes Raster über CSS-Spalten: Bilder behalten ihr Seitenverhältnis. */}
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>figure]:mb-4">
+          <div className="columns-2 gap-3 sm:gap-4 lg:columns-3 [&>figure]:mb-3 sm:[&>figure]:mb-4">
             {(seite.galerie?.bilder ?? []).map((b: any, i: number) => {
               const bild = typeof b.bild === 'object' ? b.bild : null
               if (!bild?.url) return null
@@ -253,7 +253,9 @@ export default async function OfferPage({
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   {b.bildunterschrift && (
-                    <figcaption className="mt-2 text-xs text-[#151E39]/50">{b.bildunterschrift}</figcaption>
+                    <figcaption className="mt-2 hidden text-xs text-[#151E39]/50 sm:block">
+                      {b.bildunterschrift}
+                    </figcaption>
                   )}
                 </figure>
               )
@@ -266,7 +268,7 @@ export default async function OfferPage({
       <Abschnitt>
         <Überschrift>{t(seite.lage?.headline, '')}</Überschrift>
         <p className="mb-8 max-w-2xl leading-relaxed text-[#151E39]/70">{t(seite.lage?.text, '')}</p>
-        <div className="grid items-start gap-10 md:grid-cols-2">
+        <div className="grid items-start gap-8 md:grid-cols-2 md:gap-10 [&>*]:min-w-0">
           <div>
             {(seite.lage?.ziele ?? []).map((z: any, i: number) => (
               <div key={i} className="flex items-baseline justify-between border-b border-[#151E39]/10 py-3">
@@ -353,7 +355,7 @@ export default async function OfferPage({
 
       {/* ── Fuß: nur Pflichtangaben ──────────────────────────────────── */}
       <footer className="bg-[#151E39] px-6 py-8 sm:px-8">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4">
+        <div className="mx-auto flex max-w-5xl flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
           <p className="text-xs text-white/20">© 2026 Real Living d.o.o. · Baliv Residence, Bar, Montenegro</p>
           <div className="flex gap-4">
             <CookieEinstellungenLink className="text-xs text-white/20 transition-colors hover:text-white/50" />
