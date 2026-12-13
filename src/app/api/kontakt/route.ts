@@ -138,10 +138,17 @@ export async function POST(req: NextRequest) {
         return linked && String(linked) === String(formId)
       }) ?? docs[0]
 
-    const TO_EMAIL =
+    // Empfänger der Büro-Benachrichtigung. Im Backend dürfen mehrere Adressen
+    // mit Komma getrennt stehen; leere Einträge und Leerzeichen werden verworfen.
+    const empfaengerRoh =
       formConfig?.benachrichtigungsEmail ||
       process.env.CONTACT_EMAIL ||
       'info@baliv-residence.com'
+    const TO_EMAILS = String(empfaengerRoh)
+      .split(',')
+      .map((a) => a.trim())
+      .filter(Boolean)
+    if (TO_EMAILS.length === 0) TO_EMAILS.push('info@baliv-residence.com')
 
     // Mail ans Büro — immer deutsch, mit der Sprache der Anfrage.
     const lines = [
@@ -177,7 +184,7 @@ export async function POST(req: NextRequest) {
         },
         body: JSON.stringify({
           from: 'Baliv Residence <noreply@baliv-residence.com>',
-          to: [TO_EMAIL],
+          to: TO_EMAILS,
           reply_to: email,
           subject,
           text: lines,

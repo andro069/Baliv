@@ -71,11 +71,27 @@ export const FormConfigs: CollectionConfig = {
         },
         {
           name: 'benachrichtigungsEmail',
-          type: 'email',
+          type: 'text',
           label: 'Interne Benachrichtigungs-E-Mail',
           admin: {
             width: '50%',
-            description: 'Leer lassen = Standard-Adresse aus Umgebungsvariable',
+            description:
+              'Mehrere Adressen mit Komma trennen. Leer lassen = Standard-Adresse aus Umgebungsvariable',
+          },
+          validate: (wert: unknown) => {
+            if (wert === undefined || wert === null || String(wert).trim() === '') return true
+            const adressen = String(wert)
+              .split(',')
+              .map((a) => a.trim())
+              .filter(Boolean)
+            if (adressen.length === 0) {
+              return 'Bitte eine Adresse angeben oder das Feld leer lassen.'
+            }
+            const ungueltig = adressen.filter((a) => !/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(a))
+            if (ungueltig.length > 0) {
+              return `Keine gültige E-Mail-Adresse: ${ungueltig.join(', ')}`
+            }
+            return true
           },
         },
       ],
