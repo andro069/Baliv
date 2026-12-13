@@ -7,12 +7,13 @@ import { notFound } from 'next/navigation'
 import { CookieEinstellungenLink } from '@/components/Consent'
 import { defaultLocale, isLocale, pathFor, type Locale } from '@/i18n/config'
 import { text as t } from '@/i18n/format'
-import { getWebsite, seitenLocale } from '@/i18n/server'
+import { getSprachen, getWebsite, seitenLocale } from '@/i18n/server'
 import { SITE_URL } from '@/utilities/mergeOpenGraph'
 
 import { ladeLandingPage } from './laden'
 import { OfferEreignisse } from './OfferEreignisse'
 import { OfferFormular } from './OfferFormular'
+import { SprachUmschalter } from './SprachUmschalter'
 
 const SLUG = 'offer'
 const WHATSAPP_NUMMER = '38268517873'
@@ -55,13 +56,28 @@ export default async function OfferPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ utm_content?: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const locale: Locale = await seitenLocale(params)
-  const [seite, { ui }] = await Promise.all([ladeLandingPage(SLUG, locale), getWebsite(locale)])
+  const [seite, { ui }, sprachen] = await Promise.all([
+    ladeLandingPage(SLUG, locale),
+    getWebsite(locale),
+    getSprachen(),
+  ])
   if (!seite) notFound()
 
-  const { utm_content: utmContent } = await searchParams
+  const parameter = await searchParams
+  const utmContent = typeof parameter.utm_content === 'string' ? parameter.utm_content : undefined
+
+  // Beim Sprachwechsel alles mitnehmen, was die Anzeige mitgegeben hat
+  // (utm_*, fbclid …); nur das Sprachkürzel selbst fällt weg.
+  const uebergabe = new URLSearchParams()
+  for (const [name, wert] of Object.entries(parameter)) {
+    if (name === 'lang' || name === 'sprache' || wert === undefined) continue
+    for (const einzeln of Array.isArray(wert) ? wert : [wert]) uebergabe.append(name, einzeln)
+  }
+  const angehaengt = uebergabe.toString()
+  const query = angehaengt ? `?${angehaengt}` : ''
   const hero = seite.hero ?? {}
   // Überschrift passend zur Anzeige, sonst die Standard-Überschrift.
   const variante = (hero.varianten ?? []).find((v: any) => v?.utmContent && v.utmContent === utmContent)
@@ -95,8 +111,9 @@ export default async function OfferPage({
             <div className="absolute inset-0 bg-gradient-to-b from-[#151E39]/85 via-[#151E39]/75 to-[#151E39]/95" />
           </div>
         )}
-        <div className="relative mx-auto mb-8 max-w-5xl md:mb-12">
+        <div className="relative mx-auto mb-8 flex max-w-5xl items-center justify-between gap-4 md:mb-12">
           <Image src="/logo-white.svg" alt="Baliv Residence" width={160} height={66} priority className="h-auto w-28 md:w-36" />
+          <SprachUmschalter locale={locale} sprachen={sprachen} slug={SLUG} query={query} label={ui.sprachwahl} />
         </div>
         <div className="relative mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-center md:gap-10 [&>*]:min-w-0">
           <div>
@@ -362,10 +379,10 @@ export default async function OfferPage({
           <div className="flex gap-4">
             <CookieEinstellungenLink className="text-xs text-white/20 transition-colors hover:text-white/50" />
             <Link href={pathFor('impressum', locale)} className="text-xs text-white/20 transition-colors hover:text-white/50">
-              Impressum
+              {ui.impressum}
             </Link>
             <Link href={pathFor('datenschutz', locale)} className="text-xs text-white/20 transition-colors hover:text-white/50">
-              Datenschutz
+              {ui.datenschutz}
             </Link>
           </div>
         </div>

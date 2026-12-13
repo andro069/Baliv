@@ -76,6 +76,8 @@ export const Website: GlobalConfig = {
               t('menueSchliessen', 'Menü schließen (für Screenreader)'),
               t('sprachwahl', 'Beschriftung der Sprachwahl (für Screenreader)'),
               t('zurueckZurStartseite', 'Footer — Link zur Startseite'),
+              t('impressum', 'Footer — Link-Text zum Impressum'),
+              t('datenschutz', 'Footer — Link-Text zum Datenschutz'),
             ],
           },
           {

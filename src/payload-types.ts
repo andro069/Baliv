@@ -865,7 +865,7 @@ export interface FormConfig {
   formSlug?: string | null;
   sprache?: ('de' | 'en' | 'sr' | 'ru') | null;
   /**
-   * Leer lassen = Standard-Adresse aus Umgebungsvariable
+   * Mehrere Adressen mit Komma trennen. Leer lassen = Standard-Adresse aus Umgebungsvariable
    */
   benachrichtigungsEmail?: string | null;
   /**
@@ -2214,6 +2214,8 @@ export interface Website {
     menueSchliessen?: string | null;
     sprachwahl?: string | null;
     zurueckZurStartseite?: string | null;
+    impressum?: string | null;
+    datenschutz?: string | null;
     whatsappNachricht?: string | null;
     whatsappLabel?: string | null;
     whatsappHinweis?: string | null;
@@ -3271,6 +3273,8 @@ export interface WebsiteSelect<T extends boolean = true> {
         menueSchliessen?: T;
         sprachwahl?: T;
         zurueckZurStartseite?: T;
+        impressum?: T;
+        datenschutz?: T;
         whatsappNachricht?: T;
         whatsappLabel?: T;
         whatsappHinweis?: T;

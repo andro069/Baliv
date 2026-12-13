@@ -35,6 +35,8 @@ export const uiStandard = {
   cookieNoetig: 'Nur notwendige',
   cookieDatenschutz: 'Datenschutz',
   cookieEinstellungen: 'Cookie-Einstellungen',
+  impressum: 'Impressum',
+  datenschutz: 'Datenschutz',
   notFoundEyebrow: 'Fehler 404',
   notFoundHeadline: 'Diese Seite gibt es nicht.',
   notFoundText:
